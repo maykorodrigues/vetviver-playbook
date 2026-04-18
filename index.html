@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook VetViver — Tamara & Steffany</title>
+<style>
+  :root {
+    --teal:    #2DBFA6;
+    --teal-d:  #1d9e8a;
+    --purple:  #8B2FC9;
+    --purple-l:#a84de0;
+    --dark:    #0f0f0f;
+    --dark2:   #1a1a2e;
+    --card:    #1e1e30;
+    --white:   #ffffff;
+    --gray:    #b0b0c0;
+    --yellow:  #FFD700;
+    --red:     #ff4757;
+    --green:   #2ed573;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--dark2);
+    color: var(--white);
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+    padding: 28px 20px 24px;
+    text-align: center;
+    border-bottom: 3px solid var(--teal);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '🐾';
+    position: absolute; top: 10px; left: 15px;
+    font-size: 28px; opacity: 0.15;
+  }
+  .header::after {
+    content: '🐾';
+    position: absolute; bottom: 10px; right: 15px;
+    font-size: 28px; opacity: 0.15;
+  }
+  .logo-circle {
+    width: 72px; height: 72px;
+    background: var(--white);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid var(--teal);
+    font-size: 36px;
+  }
+  .brand-name {
+    font-size: 22px; font-weight: 900;
+    background: linear-gradient(90deg, var(--teal), var(--purple-l));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+  }
+  .brand-sub { font-size: 11px; color: var(--gray); letter-spacing: 2px; margin-top: 2px; }
+  .header-title {
+    margin-top: 14px;
+    font-size: 16px; font-weight: 800; color: var(--white);
+    line-height: 1.3;
+  }
+  .header-sub { font-size: 12px; color: var(--teal); margin-top: 4px; }
+
+  /* ALERT BOX */
+  .alert {
+    margin: 16px;
+    background: linear-gradient(135deg, #1a0a2e, #0a1a2e);
+    border: 2px solid var(--purple);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .alert-title { font-size: 12px; font-weight: 800; color: var(--purple-l); letter-spacing: 1px; margin-bottom: 6px; }
+  .alert p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+  .alert strong { color: var(--white); }
+
+  /* SECTION */
+  .section { padding: 0 16px; margin-top: 20px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .icon-teal { background: rgba(45,191,166,0.15); border: 1px solid var(--teal); }
+  .icon-purple { background: rgba(139,47,201,0.15); border: 1px solid var(--purple); }
+  .icon-yellow { background: rgba(255,215,0,0.15); border: 1px solid var(--yellow); }
+  .icon-red { background: rgba(255,71,87,0.15); border: 1px solid var(--red); }
+  .icon-green { background: rgba(46,213,115,0.15); border: 1px solid var(--green); }
+
+  .section-title { font-size: 15px; font-weight: 800; color: var(--white); }
+  .section-desc { font-size: 11px; color: var(--gray); margin-top: 1px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .card-teal { border-left: 3px solid var(--teal); }
+  .card-purple { border-left: 3px solid var(--purple); }
+  .card-yellow { border-left: 3px solid var(--yellow); }
+  .card-red { border-left: 3px solid var(--red); }
+  .card-green { border-left: 3px solid var(--green); }
+
+  /* ESCADA DE VALOR */
+  .ladder { display: flex; flex-direction: column; gap: 6px; }
+  .ladder-step {
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative; overflow: hidden;
+  }
+  .step-5 { background: linear-gradient(135deg, rgba(255,71,87,0.25), rgba(255,71,87,0.08)); border: 1px solid rgba(255,71,87,0.4); }
+  .step-4 { background: linear-gradient(135deg, rgba(139,47,201,0.25), rgba(139,47,201,0.08)); border: 1px solid rgba(139,47,201,0.4); }
+  .step-3 { background: linear-gradient(135deg, rgba(45,191,166,0.25), rgba(45,191,166,0.08)); border: 1px solid rgba(45,191,166,0.4); }
+  .step-2 { background: linear-gradient(135deg, rgba(30,144,255,0.2), rgba(30,144,255,0.06)); border: 1px solid rgba(30,144,255,0.3); }
+  .step-1 { background: linear-gradient(135deg, rgba(46,213,115,0.2), rgba(46,213,115,0.06)); border: 1px solid rgba(46,213,115,0.3); }
+
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; flex-shrink: 0;
+  }
+  .num-5 { background: rgba(255,71,87,0.3); color: #ff4757; border: 2px solid #ff4757; }
+  .num-4 { background: rgba(139,47,201,0.3); color: var(--purple-l); border: 2px solid var(--purple); }
+  .num-3 { background: rgba(45,191,166,0.3); color: var(--teal); border: 2px solid var(--teal); }
+  .num-2 { background: rgba(30,144,255,0.3); color: #1e90ff; border: 2px solid #1e90ff; }
+  .num-1 { background: rgba(46,213,115,0.3); color: var(--green); border: 2px solid var(--green); }
+
+  .step-content { flex: 1; }
+  .step-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 2px; }
+  .label-5 { color: #ff4757; }
+  .label-4 { color: var(--purple-l); }
+  .label-3 { color: var(--teal); }
+  .label-2 { color: #1e90ff; }
+  .label-1 { color: var(--green); }
+
+  .step-services { font-size: 12px; color: var(--white); font-weight: 600; line-height: 1.4; }
+  .step-price { font-size: 14px; font-weight: 900; margin-top: 2px; }
+  .price-5 { color: #ff4757; }
+  .price-4 { color: var(--purple-l); }
+  .price-3 { color: var(--teal); }
+  .price-2 { color: #1e90ff; }
+  .price-1 { color: var(--green); }
+
+  .step-arrow {
+    text-align: center; color: var(--gray);
+    font-size: 14px; padding: 0 8px;
+  }
+
+  /* ROTINA DIÁRIA */
+  .step-daily {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .step-daily-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; flex-shrink: 0;
+  }
+  .step-daily-content {}
+  .step-daily-title { font-size: 13px; font-weight: 700; color: var(--white); }
+  .step-daily-desc { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.4; }
+  .step-daily-desc strong { color: var(--teal); }
+
+  /* MENSAGEM SCRIPT */
+  .script-box {
+    background: linear-gradient(135deg, rgba(45,191,166,0.1), rgba(139,47,201,0.1));
+    border: 1px dashed var(--teal);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .script-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .script-text {
+    font-size: 13px; color: var(--white); line-height: 1.6;
+    font-style: italic;
+  }
+  .script-warn {
+    margin-top: 8px; padding: 8px 10px;
+    background: rgba(255,71,87,0.1); border-radius: 6px;
+    border-left: 2px solid var(--red);
+    font-size: 11px; color: #ff6b7a; font-weight: 600;
+  }
+
+  /* ÁRVORE DECISÃO */
+  .decision-tree { display: flex; flex-direction: column; gap: 10px; }
+  .decision-card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .decision-header {
+    padding: 10px 14px;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dh-red { background: rgba(255,71,87,0.2); color: #ff4757; }
+  .dh-purple { background: rgba(139,47,201,0.2); color: var(--purple-l); }
+  .dh-teal { background: rgba(45,191,166,0.2); color: var(--teal); }
+  .dh-blue { background: rgba(30,144,255,0.2); color: #1e90ff; }
+  .decision-body { padding: 12px 14px; }
+  .decision-script {
+    font-size: 12px; color: var(--gray); line-height: 1.5;
+    font-style: italic; margin-bottom: 8px;
+  }
+  .decision-result {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; color: var(--teal);
+  }
+  .arrow-right { font-size: 14px; }
+
+  /* GATILHOS */
+  .gatilho {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 8px;
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .gatilho-num {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+  }
+  .gatilho-title { font-size: 13px; font-weight: 700; color: var(--white); }
+  .gatilho-script { font-size: 12px; color: var(--gray); margin-top: 4px; line-height: 1.4; font-style: italic; }
+  .gatilho-warn { font-size: 11px; color: var(--teal); margin-top: 4px; font-weight: 600; }
+
+  /* CADÊNCIA */
+  .cadencia-row {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .cadencia-row:last-child { border-bottom: none; }
+  .cadencia-day {
+    min-width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; text-align: center;
+    flex-shrink: 0; line-height: 1.2;
+  }
+  .day-0 { background: rgba(46,213,115,0.2); color: var(--green); border: 1px solid var(--green); }
+  .day-2 { background: rgba(45,191,166,0.2); color: var(--teal); border: 1px solid var(--teal); }
+  .day-5 { background: rgba(139,47,201,0.2); color: var(--purple-l); border: 1px solid var(--purple); }
+  .day-resp { background: rgba(30,144,255,0.2); color: #1e90ff; border: 1px solid #1e90ff; }
+  .day-ag { background: rgba(255,215,0,0.2); color: var(--yellow); border: 1px solid var(--yellow); }
+  .cadencia-text { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .cadencia-text strong { color: var(--white); }
+
+  /* OBJEÇÕES */
+  .objecao-row {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .objecao-row:last-child { border-bottom: none; }
+  .objecao-q { font-size: 12px; font-weight: 700; color: #ff6b7a; margin-bottom: 5px; }
+  .objecao-q::before { content: '❌ '; }
+  .objecao-a { font-size: 12px; color: var(--gray); line-height: 1.4; font-style: italic; }
+  .objecao-a::before { content: '✅ '; font-style: normal; }
+
+  /* PROIBIDO */
+  .proibido-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 12px; color: var(--gray); line-height: 1.4;
+  }
+  .proibido-item:last-child { border-bottom: none; }
+  .x-icon { color: var(--red); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* REPORTE */
+  .reporte-box {
+    background: linear-gradient(135deg, rgba(45,191,166,0.08), rgba(139,47,201,0.08));
+    border: 1px solid rgba(45,191,166,0.3);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    line-height: 1.8;
+  }
+  .reporte-box .rline { color: var(--white); }
+  .reporte-box .rval { color: var(--purple-l); }
+
+  /* FOOTER */
+  .footer {
+    margin: 24px 16px 0;
+    background: linear-gradient(135deg, var(--dark), #16213e);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(45,191,166,0.2);
+  }
+  .footer-emoji { font-size: 28px; margin-bottom: 8px; }
+  .footer-num { font-size: 28px; font-weight: 900; color: var(--teal); }
+  .footer-label { font-size: 11px; color: var(--gray); margin-bottom: 4px; }
+  .footer-slash { font-size: 20px; color: var(--gray); margin: 0 4px; }
+  .footer-stat { display: inline-block; text-align: center; }
+  .footer-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 8px; }
+  .footer-msg { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .footer-msg strong { color: var(--white); }
+  .footer-brand { font-size: 10px; color: rgba(255,255,255,0.2); margin-top: 12px; letter-spacing: 1px; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--teal), transparent); margin: 20px 16px; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  }
+  .badge-teal { background: rgba(45,191,166,0.2); color: var(--teal); border: 1px solid var(--teal); }
+  .badge-red { background: rgba(255,71,87,0.2); color: #ff4757; border: 1px solid #ff4757; }
+  .badge-purple { background: rgba(139,47,201,0.2); color: var(--purple-l); border: 1px solid var(--purple); }
+
+  .highlight { color: var(--teal); font-weight: 700; }
+  .highlight-p { color: var(--purple-l); font-weight: 700; }
+  .highlight-y { color: var(--yellow); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-circle">🐾</div>
+  <div class="brand-name">VetViver</div>
+  <div class="brand-sub">CLÍNICA VETERINÁRIA & ESTÉTICA</div>
+  <div class="header-title">📋 Playbook de Atendimento<br>Tamara & Steffany</div>
+  <div class="header-sub">Abril 2026 • Versão do time</div>
+</div>
+
+<!-- ALERTA -->
+<div class="alert">
+  <div class="alert-title">⚡ REGRA DE OURO</div>
+  <p>Você não é recepcionista. Você é <strong>geradora de receita</strong>. A clínica tem <strong>6.000 clientes cadastrados</strong> e apenas <strong>60 no Clube</strong> (1%). O oi que você não mandou hoje é o cliente que não veio amanhã.</p>
+</div>
+
+<!-- ESCADA DE VALOR -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-red">🪜</div>
+    <div>
+      <div class="section-title">A Escada de Valor</div>
+      <div class="section-desc">Todo atendimento começa no Degrau 1 e sobe</div>
+    </div>
+  </div>
+
+  <div class="ladder">
+
+    <div class="ladder-step step-5">
+      <div class="step-num num-5">5</div>
+      <div class="step-content">
+        <div class="step-label label-5">HIGH TICKET — Prioridade máxima</div>
+        <div class="step-services">🔪 Castração (cão/gato) &nbsp;|&nbsp; 🦷 Limpeza dental</div>
+        <div class="step-price price-5">R$ 600 – R$ 1.200</div>
+      </div>
+    </div>
+
+    <div class="step-arrow">▲ sobe com upsell</div>
+
+    <div class="ladder-step step-4">
+      <div class="step-num num-4">4</div>
+      <div class="step-content">
+        <div class="step-label label-4">RECORRENTE — Renda todo mês</div>
+        <div class="step-services">💳 Clube Fundador R$23,90 &nbsp;|&nbsp; 💜 Clube Premium R$39,90<br>💉 Vacinas R$80–150 &nbsp;|&nbsp; 🐛 Antipulgas R$60–120</div>
+        <div class="step-price price-4">R$ 23,90/mês por pet</div>
+      </div>
+    </div>
+
+    <div class="step-arrow">▲ sobe com upsell</div>
+
+    <div class="ladder-step step-3">
+      <div class="step-num num-3">3</div>
+      <div class="step-content">
+        <div class="step-label label-3">UPSELL — Na hora de agendar</div>
+        <div class="step-services">💉 Consulta + Aplicação/Vacina</div>
+        <div class="step-price price-3">R$ 180</div>
+      </div>
+    </div>
+
+    <div class="step-arrow">▲ sobe com upsell</div>
+
+    <div class="ladder-step step-2">
+      <div class="step-num num-2">2</div>
+      <div class="step-content">
+        <div class="step-label label-2">PORTA DE ENTRADA</div>
+        <div class="step-services">🩺 Consulta Simples</div>
+        <div class="step-price price-2">R$ 100</div>
+      </div>
+    </div>
+
+    <div class="step-arrow">▲ sobe ao responder</div>
+
+    <div class="ladder-step step-1">
+      <div class="step-num num-1">1</div>
+      <div class="step-content">
+        <div class="step-label label-1">REATIVAÇÃO — Custo: R$ 0</div>
+        <div class="step-services">💬 "Oi, tudo bem com o [pet]?"</div>
+        <div class="step-price price-1">50 mensagens por dia ← sua meta</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ROTINA DIÁRIA -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-teal">📅</div>
+    <div>
+      <div class="section-title">Rotina Diária — Passo a Passo</div>
+      <div class="section-desc">Siga essa ordem. Sem exceção.</div>
+    </div>
+  </div>
+
+  <div class="step-daily">
+    <div class="step-daily-num">1</div>
+    <div class="step-daily-content">
+      <div class="step-daily-title">☀️ Às 9h — Pegar a lista</div>
+      <div class="step-daily-desc">Michele sobe <strong>100 nomes</strong> no Google Sheets. Você pega os primeiros <strong>50</strong>. Steffany pega os próximos 50. A lista já tem: nome do tutor, nome do pet, telefone.</div>
+    </div>
+  </div>
+
+  <div class="step-daily">
+    <div class="step-daily-num">2</div>
+    <div class="step-daily-content">
+      <div class="step-daily-title">💬 Durante o dia — Mandar as mensagens</div>
+      <div class="step-daily-desc">1 mensagem a cada <strong>5 minutos</strong>. Use o script abaixo. <strong>Não pesquise o cliente antes</strong> — apenas mande. Marque ✅ na planilha a cada envio.</div>
+    </div>
+  </div>
+
+  <div class="step-daily">
+    <div class="step-daily-num">3</div>
+    <div class="step-daily-content">
+      <div class="step-daily-title">🔍 Quando alguém responder — Aí você pesquisa</div>
+      <div class="step-daily-desc">Abre a ficha no Tenex. Vê o histórico do pet. Usa a <strong>Árvore de Decisão</strong> (próxima seção) para saber o que oferecer.</div>
+    </div>
+  </div>
+
+  <div class="step-daily">
+    <div class="step-daily-num">4</div>
+    <div class="step-daily-content">
+      <div class="step-daily-title">📊 No fechamento — Cantar no grupo</div>
+      <div class="step-daily-desc">Ao terminar o turno, manda o reporte no grupo <strong>"VetViver Números"</strong>:</div>
+    </div>
+  </div>
+
+  <div class="reporte-box">
+    <div class="rline">📊 <span style="color:var(--teal)">REPORTE</span> [SEU NOME] — [DATA]</div>
+    <div>Mensagens enviadas: <span class="rval">__</span></div>
+    <div>Responderam: <span class="rval">__</span></div>
+    <div>Agendamentos: <span class="rval">__</span></div>
+    <div>Clube vendido: <span class="rval">__</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MENSAGEM DE ABERTURA -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-green">💬</div>
+    <div>
+      <div class="section-title">Mensagem de Abertura</div>
+      <div class="section-desc">30 segundos por envio — não customize antes de saber se responde</div>
+    </div>
+  </div>
+
+  <div class="script-box">
+    <div class="script-label">📱 COPIE E ADAPTE</div>
+    <div class="script-text">
+      "Oi [nome_tutor]! 🐾 Aqui é a Tamara da VetViver.<br>
+      Passando para saber como tá o [nome_pet].<br>
+      Faz um tempinho que a gente não se vê por aqui. Tudo certo com ele?"
+    </div>
+    <div class="script-warn">
+      ⚠️ Não pesquise o cliente antes de enviar. Mande. Se responder, aí você abre a ficha.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ÁRVORE DE DECISÃO -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🌳</div>
+    <div>
+      <div class="section-title">Árvore de Decisão</div>
+      <div class="section-desc">Quando o cliente responder — use o perfil do pet para oferecer o serviço certo</div>
+    </div>
+  </div>
+
+  <div class="decision-tree">
+
+    <div class="decision-card">
+      <div class="decision-header dh-red">🔪 Pet fêmea ou macho não castrado?</div>
+      <div class="decision-body">
+        <div class="decision-script">"O [pet] já é castrado? A gente tem agenda liberada em abril com ótimas condições. Posso te passar os detalhes?"</div>
+        <div class="decision-result">
+          <span class="arrow-right">→</span>
+          Avaliação R$ 100 → Castração <span class="highlight-y">&nbsp;R$ 800–1.200</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-header dh-purple">🦷 Pet com 3+ anos, nunca fez limpeza dental?</div>
+      <div class="decision-body">
+        <div class="decision-script">"[pet] já fez limpeza dos dentinhos alguma vez? Depois dos 3 anos o tártaro começa a aparecer e pode virar infecção. Tenho quinta às 10h ou sábado às 9h."</div>
+        <div class="decision-result">
+          <span class="arrow-right">→</span>
+          Consulta R$ 100 → Limpeza <span class="highlight-y">&nbsp;R$ 600–900</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-header dh-teal">💉 Vacina atrasada ou próxima de vencer?</div>
+      <div class="decision-body">
+        <div class="decision-script">"As vacinas do [pet] estão em dia? A gente recomenda revisão anual. Tenho quinta às 10h ou sábado às 9h — qual fica melhor?"</div>
+        <div class="decision-result">
+          <span class="arrow-right">→</span>
+          Consulta R$ 100 → com vacina <span class="highlight">&nbsp;R$ 180</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-card">
+      <div class="decision-header dh-blue">💳 Tutor sem Clube? (oferecer SEMPRE após agendar)</div>
+      <div class="decision-body">
+        <div class="decision-script">"Você conhece o Clube VetViver? Quem assina agora paga R$ 23,90/mês e trava esse valor pra sempre — em maio sobe pra R$ 39,90. Posso te explicar em 1 minuto?"</div>
+        <div class="decision-result">
+          <span class="arrow-right">→</span>
+          Clube <span class="highlight">&nbsp;R$ 23,90–39,90/mês</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 4 GATILHOS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-yellow">⚡</div>
+    <div>
+      <div class="section-title">Os 4 Gatilhos</div>
+      <div class="section-desc">Uma coisa por conversa, nessa ordem</div>
+    </div>
+  </div>
+
+  <div class="gatilho card">
+    <div class="gatilho-num">1</div>
+    <div>
+      <div class="gatilho-title">🗓️ Consulta — sempre com 2 opções</div>
+      <div class="gatilho-script">"Tenho quinta às 10h ou sábado às 9h — qual fica melhor?"</div>
+      <div class="gatilho-warn">⚠️ Nunca "quando você quiser" — sempre 2 opções concretas</div>
+    </div>
+  </div>
+
+  <div class="gatilho card">
+    <div class="gatilho-num">2</div>
+    <div>
+      <div class="gatilho-title">💉 Upsell — falar ANTES da consulta</div>
+      <div class="gatilho-script">"Aproveito e já incluo a vacina/aplicação — fica R$ 180 no total."</div>
+      <div class="gatilho-warn">⚠️ Falar ao agendar, não na hora que chega</div>
+    </div>
+  </div>
+
+  <div class="gatilho card">
+    <div class="gatilho-num">3</div>
+    <div>
+      <div class="gatilho-title">💳 Clube — no momento de maior satisfação</div>
+      <div class="gatilho-script">"Você assina agora ou reservo sua vaga de fundador? São 30 vagas e fecha essa semana."</div>
+      <div class="gatilho-warn">⚠️ Oferecer quando o cliente está aliviado (pet saudável, consulta boa)</div>
+    </div>
+  </div>
+
+  <div class="gatilho card">
+    <div class="gatilho-num">4</div>
+    <div>
+      <div class="gatilho-title">👥 Indicação — em 100% dos atendimentos</div>
+      <div class="gatilho-script">"Se você indicar um amigo que vier aqui, você ganha 1 mês grátis no Clube. 🐾"</div>
+      <div class="gatilho-warn">⚠️ Obrigatório em toda conversa que fechou qualquer serviço</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CADÊNCIA -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-teal">📆</div>
+    <div>
+      <div class="section-title">Régua de Cadência</div>
+      <div class="section-desc">O que fazer com quem não respondeu — e com quem respondeu mas não agendou</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cadencia-row">
+      <div class="cadencia-day day-0">D<br>+0</div>
+      <div class="cadencia-text"><strong>Primeira mensagem</strong><br>"Oi [nome], tudo bem com o [pet]?" → aguardar resposta</div>
+    </div>
+    <div class="cadencia-row">
+      <div class="cadencia-day day-2">D<br>+2</div>
+      <div class="cadencia-text"><strong>Sem resposta → segundo toque</strong><br>"Oi [nome]! Vi que não te falei sobre uma novidade da VetViver — posso te contar rapidinho?"</div>
+    </div>
+    <div class="cadencia-row">
+      <div class="cadencia-day day-5">D<br>+5</div>
+      <div class="cadencia-text"><strong>Ainda sem resposta → encerra</strong><br>"Tudo bem! Se precisar de algo pro [pet], é só me chamar aqui 🐾"</div>
+    </div>
+    <div class="cadencia-row">
+      <div class="cadencia-day day-resp">↩️<br>RESP</div>
+      <div class="cadencia-text"><strong>Respondeu mas não agendou</strong><br>No dia seguinte: "Conseguiu ver os horários? Tenho [A] ou [B] ainda disponíveis."</div>
+    </div>
+    <div class="cadencia-row">
+      <div class="cadencia-day day-ag">📅<br>NÃO<br>VEI</div>
+      <div class="cadencia-text"><strong>Agendou mas não compareceu</strong><br>No dia seguinte: "Vi que não deu pra vir ontem, tudo bem? Tenho horário esta semana ainda."</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- OBJEÇÕES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🛡️</div>
+    <div>
+      <div class="section-title">Objeções — Resposta em 1 Linha</div>
+      <div class="section-desc">Não pense. Use essas respostas.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="objecao-row">
+      <div class="objecao-q">"Tô sem grana agora"</div>
+      <div class="objecao-a">"Entendo! Posso reservar uma vaga para semana que vem? Assim você já garante o horário."</div>
+    </div>
+    <div class="objecao-row">
+      <div class="objecao-q">"Vou pensar e te falo"</div>
+      <div class="objecao-a">"Claro! Posso deixar reservado até amanhã pra você? Depois o horário some."</div>
+    </div>
+    <div class="objecao-row">
+      <div class="objecao-q">"Meu pet tá bem, não precisa"</div>
+      <div class="objecao-a">"Ótimo! Consulta preventiva quando tá bem custa R$ 100. Emergência custa R$ 1.000+. Vale checar enquanto tá tranquilo?"</div>
+    </div>
+    <div class="objecao-row">
+      <div class="objecao-q">"Castração é perigoso?"</div>
+      <div class="objecao-a">"A Dra. Michelle faz esse procedimento todo mês com total segurança. Posso te passar mais detalhes?"</div>
+    </div>
+    <div class="objecao-row">
+      <div class="objecao-q">"Clube não vale, venho pouco"</div>
+      <div class="objecao-a">"Quem vem 2x/ano já quase empata. E ainda tem desconto em vacinas e exames. Posso calcular pra você?"</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- O QUE PRIORIZAR -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-red">🎯</div>
+    <div>
+      <div class="section-title">Quando estiver ocupada — Priorize assim</div>
+      <div class="section-desc">Nem toda conversa tem o mesmo valor</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <span style="font-size:18px">🔴</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--white)">Castração ou cirurgia</div>
+        <div style="font-size:11px;color:#ff4757">R$ 800–1.200 → responda primeiro</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <span style="font-size:18px">🔴</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--white)">Limpeza dental</div>
+        <div style="font-size:11px;color:#ff4757">R$ 600–900 → responda primeiro</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <span style="font-size:18px">🟡</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--white)">Multi-pets sem Clube</div>
+        <div style="font-size:11px;color:var(--yellow)">R$ 47,80–79,80/mês → ótima oportunidade</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+      <span style="font-size:18px">🟡</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--white)">Vacina atrasada</div>
+        <div style="font-size:11px;color:var(--yellow)">R$ 180 → rápido de fechar</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0">
+      <span style="font-size:18px">🟢</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--white)">Consulta de rotina / "tudo bem"</div>
+        <div style="font-size:11px;color:var(--green)">R$ 100 → não ignore, nutre para subir na escada</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROIBIDO -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-red">🚫</div>
+    <div>
+      <div class="section-title">O Que Você Não Pode Fazer</div>
+      <div class="section-desc">Zero tolerância a esses comportamentos</div>
+    </div>
+  </div>
+
+  <div class="card card-red">
+    <div class="proibido-item"><span class="x-icon">✗</span>Passar o dia sem mandar nenhuma mensagem</div>
+    <div class="proibido-item"><span class="x-icon">✗</span>Dizer "não sei" sem oferecer solução alternativa</div>
+    <div class="proibido-item"><span class="x-icon">✗</span>Deixar cliente "pensar" sem reservar horário provisório</div>
+    <div class="proibido-item"><span class="x-icon">✗</span>Falar o preço antes de explicar o que está incluído</div>
+    <div class="proibido-item"><span class="x-icon">✗</span>Encerrar consulta sem oferecer o Clube</div>
+    <div class="proibido-item"><span class="x-icon">✗</span>Encerrar consulta sem oferecer a indicação</div>
+    <div class="proibido-item"><span class="x-icon">✗</span>Pesquisar o cliente antes de enviar a primeira mensagem</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-emoji">🐾</div>
+  <div style="font-size:13px;color:var(--gray);margin-bottom:8px">Nossa base tem</div>
+  <div class="footer-row">
+    <div class="footer-stat">
+      <div class="footer-num">6.000</div>
+      <div class="footer-label">clientes cadastrados</div>
+    </div>
+    <div class="footer-slash">/</div>
+    <div class="footer-stat">
+      <div class="footer-num" style="color:var(--purple-l)">60</div>
+      <div class="footer-label">no Clube (1%)</div>
+    </div>
+  </div>
+  <div class="footer-msg">
+    Os outros <strong>5.940</strong> já conhecem a VetViver.<br>
+    Já confiaram na <strong>Dra. Michelle</strong>.<br>
+    Eles só precisam de um <span style="color:var(--teal);font-weight:900">oi</span>.<br><br>
+    Você tem o telefone deles.<br>
+    <strong>O oi é o seu trabalho.</strong>
+  </div>
+  <div class="footer-brand">VETVIVER • CLÍNICA VETERINÁRIA & ESTÉTICA • PLAYBOOK ABRIL 2026</div>
+</div>
+
+</body>
+</html>
